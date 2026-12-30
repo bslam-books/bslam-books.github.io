@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livres de bslam</title>
+<meta name="description" content="Les livres de bslam sur Amazon : Arsen et Léna, des histoires du quotidien pour les 4 à 11 ans, et Sans retour, une saga en cinq tomes sur le Jour du Jugement.">
+<meta property="og:title" content="bslam : Arsen et Léna, Sans retour">
+<meta property="og:description" content="Des histoires pour grandir, et une saga pour ne plus regarder sa vie de la même façon.">
+<meta property="og:image" content="images/sans-retour-1-le-reveil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+/* Deux mondes sur une page : le grenier d'Arsen et Léna (miel, bois, feuille) puis la plaine de Sans retour,
+   dont le fond suit les cinq tomes : poussière, ambre, blanc, nuit, lumière de la porte. */
+:root{
+  color-scheme:light;
+  --ink:#2a211b;
+  --ink-soft:#5c4d40;
+  --paper:#f7efe2;
+
+  --honey:#f3e2c3;
+  --honey-light:#fbf4e6;
+  --wood:#7a4a2a;
+  --wood-dark:#5f3820;
+  --leaf:#4f7a4a;
+  --sun:#e9b949;
+  --sky:#8fb3c9;
+  --moss:#9cc28a;
+
+  --dust:#e8dcc6;
+  --amber:#d9a441;
+  --pale:#ebe8e2;
+  --night:#15212c;
+  --gate:#f0d9a4;
+  --ember:#8e2f22;
+  --footer:#121a21;
+
+  --serif:"Literata", Georgia, serif;
+  --kid:"Baloo 2", "Trebuchet MS", sans-serif;
+  --stark:"Barlow Semi Condensed", "Arial Narrow", sans-serif;
+
+  --gutter:clamp(16px, 5vw, 64px);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:1.0625rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{text-wrap:balance}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:6px;z-index:20}
+.skip:focus{left:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- en-tête ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--gutter)}
+.mark{font-family:var(--stark);font-weight:800;font-size:1.55rem;letter-spacing:.02em;text-decoration:none}
+.top nav{display:flex;gap:clamp(14px,3vw,32px);font-size:.95rem}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.top nav a:hover{border-color:currentColor}
+
+/* ---------- objet livre ---------- */
+.book{position:relative;display:block;border-radius:2px 5px 5px 2px;overflow:hidden;
+  box-shadow:0 1px 1px rgba(40,25,10,.18),0 10px 18px -6px rgba(40,25,10,.35),0 30px 50px -20px rgba(40,25,10,.45)}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 45%,rgba(0,0,0,.08) 70%,transparent)}
+.book::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 35%)}
+a.book{transition:transform .25s ease}
+a.book:hover{transform:translateY(-5px) rotate(0deg)!important}
+
+/* ---------- ouverture : deux portes ---------- */
+.doors{display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh,940px)}
+.door{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:112px var(--gutter) 56px;text-decoration:none;color:inherit}
+.door--kids{background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255,240,200,.95) 0%, rgba(255,240,200,0) 55%),
+    linear-gradient(115deg, rgba(255,231,170,.55) 0 18%, transparent 18% 100%),
+    var(--honey)}
+.door--adult{color:#2b2118;background:
+    radial-gradient(40% 22% at 50% 36%, rgba(255,250,235,.95), rgba(255,250,235,0) 70%),
+    linear-gradient(180deg,#e9d7b5 0%, #f1e6d2 36%, #efe8dc 37%, #e4dccd 100%)}
+.fan{position:relative;width:min(92%,460px);aspect-ratio:1.35;margin:0 auto 64px}
+.fan--5 .book img,.shelf .book img{aspect-ratio:5/8;object-fit:cover;width:100%}
+.fan .book{position:absolute;bottom:0;left:50%;width:40%;transform-origin:50% 120%;
+  transform:translateX(-50%) rotate(var(--r)) translateX(var(--x))}
+.fan--3 .book:nth-child(1){--r:-11deg;--x:-34%}
+.fan--3 .book:nth-child(2){--r:11deg;--x:34%}
+.fan--3 .book:nth-child(3){--r:0deg;--x:0%;width:44%;z-index:2}
+.fan--5 .book{width:34%}
+.fan--5 .book:nth-child(1){--r:-14deg;--x:-62%}
+.fan--5 .book:nth-child(2){--r:14deg;--x:62%}
+.fan--5 .book:nth-child(3){--r:-7deg;--x:-31%;z-index:1}
+.fan--5 .book:nth-child(4){--r:7deg;--x:31%;z-index:1}
+.fan--5 .book:nth-child(5){--r:0deg;--x:0%;width:38%;z-index:2}
+.door-text{position:relative;z-index:1;max-width:30rem}
+.door h2{margin:0 0 .3em;line-height:1}
+.door--kids h2{font-family:var(--kid);font-weight:800;font-size:clamp(2.4rem,5vw,3.8rem);color:var(--wood)}
+.door--adult h2{font-family:var(--stark);font-weight:800;font-size:clamp(2.6rem,5.4vw,4.2rem);letter-spacing:.01em;text-transform:uppercase}
+.door p{margin:0;color:var(--ink-soft);max-width:26rem}
+.door .go{display:inline-block;margin-top:18px;font-weight:600;border-bottom:2px solid currentColor;padding-bottom:1px}
+.door--kids .go{color:var(--leaf)}
+.door:hover .go{border-bottom-width:3px}
+
+.intro{background:var(--ink);color:#f3ebdf}
+.intro .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 40px;padding-top:26px;padding-bottom:26px}
+.intro p{margin:0;font-size:clamp(1.05rem,1.8vw,1.3rem);font-style:italic;max-width:44rem}
+.intro a{font-size:.95rem;white-space:nowrap}
+
+/* ---------- boutons ---------- */
+.buy{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:baseline;gap:10px;padding:12px 20px;border-radius:999px;text-decoration:none;
+  font-weight:600;font-size:.98rem;border:2px solid transparent;transition:background-color .15s,color .15s,opacity .15s}
+.btn span{font-weight:400;opacity:.85}
+
+/* ---------- ENFANTS ---------- */
+.kids{position:relative;background-color:var(--honey);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  padding:clamp(72px,10vw,128px) 0 clamp(64px,8vw,104px)}
+.kids-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(48px,7vw,88px)}
+.kids h2.title{font-family:var(--kid);font-weight:800;color:var(--wood);font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;margin:0}
+.kids h2.title small{display:block;font-size:.42em;font-weight:600;color:var(--leaf);margin-top:.5em;line-height:1.2}
+.kids-head p{margin:0;max-width:34rem}
+.kids-head p + p{margin-top:.8em}
+
+.kbook{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-bottom:clamp(64px,8vw,104px)}
+.kbook.flip{grid-template-columns:minmax(0,1fr) minmax(180px,300px)}
+.kbook.flip .kbook-cover{order:2}
+.kbook-cover .book{transform:rotate(-1.5deg)}
+.kbook.flip .kbook-cover .book{transform:rotate(1.5deg)}
+.kbook-num{font-family:var(--kid);font-weight:700;color:var(--leaf);font-size:1.05rem;margin:0 0 4px}
+.kbook-num .new{margin-left:8px}
+.kbook h3{font-family:var(--kid);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.05;color:var(--wood);margin:0 0 .15em}
+.kbook .sub{font-style:italic;color:var(--ink-soft);margin:0 0 1.2em}
+.kbook-body{max-width:38rem;min-width:0}
+.kbook-body > p{margin:0 0 1em}
+.helps{margin:1.4em 0 1.6em;padding:20px 24px 18px;background:rgba(255,250,240,.6);border-radius:14px 18px 12px 20px;border:1.5px dashed rgba(122,74,42,.35)}
+.helps h4{font-family:var(--kid);font-weight:700;font-size:1.15rem;margin:0 0 .4em;color:var(--wood)}
+.helps ul{margin:0;padding-left:1.2em}
+.helps li{margin:.25em 0}
+.helps li::marker{color:var(--leaf)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem;color:var(--ink-soft);margin:0 0 1.4em;padding:0;list-style:none}
+.facts strong{color:var(--ink);font-weight:600}
+.kids .btn--main{background:var(--wood);color:#fff7ea}
+.kids .btn--main:hover{background:var(--wood-dark)}
+.kids .btn--alt{border-color:var(--wood);color:var(--wood)}
+.kids .btn--alt:hover{background:rgba(122,74,42,.08)}
+.title-link{text-decoration:none}
+.title-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.kids .new{display:inline-block;font-family:var(--kid);font-weight:700;font-size:.85rem;padding:1px 10px;border-radius:999px;background:var(--leaf);color:#fff7ea;vertical-align:2px}
+
+.ritual{background:var(--honey-light);border-radius:28px 22px 30px 24px;padding:clamp(28px,4vw,48px);margin:0 0 clamp(64px,8vw,96px)}
+.ritual h3{font-family:var(--kid);font-weight:800;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--wood);margin:0 0 .2em;line-height:1.1}
+.ritual > p{margin:0 0 28px;max-width:40rem;color:var(--ink-soft)}
+.magnets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.magnet{display:flex;gap:16px;align-items:flex-start}
+.magnet i{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 6px 10px -4px rgba(60,40,20,.4)}
+.magnet:nth-child(1) i{background:var(--sun);transform:rotate(-6deg)}
+.magnet:nth-child(2) i{background:var(--sky);transform:rotate(4deg)}
+.magnet:nth-child(3) i{background:var(--moss);transform:rotate(-3deg)}
+.magnet b{display:block;font-family:var(--kid);font-weight:700;font-size:1.2rem;line-height:1.2}
+.magnet span{font-size:.95rem;color:var(--ink-soft)}
+
+.english{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:24px 0 0;border-top:1.5px dashed rgba(122,74,42,.35)}
+.english h3{font-family:var(--kid);font-weight:700;font-size:1.4rem;line-height:1.15;margin:0 0 .2em;color:var(--wood)}
+.english p{margin:0;font-size:.95rem;color:var(--ink-soft);max-width:34rem}
+
+/* ---------- ADULTES : Sans retour ---------- */
+.sr{--bg:var(--dust);--fg:#2b2118;--muted:rgba(43,33,24,.7);--line:rgba(43,33,24,.2);--glow:rgba(255,250,235,0);
+  background:var(--bg);color:var(--fg);position:relative;transition:background-color 1.1s ease,color 1.1s ease}
+.sr[data-tome="2"]{--bg:var(--amber);--fg:#221708;--muted:rgba(34,23,8,.74);--line:rgba(34,23,8,.25)}
+.sr[data-tome="3"]{--bg:var(--pale);--fg:#2a2622;--muted:rgba(42,38,34,.7);--line:rgba(42,38,34,.18)}
+.sr[data-tome="4"]{--bg:var(--night);--fg:#ede6da;--muted:rgba(237,230,218,.7);--line:rgba(237,230,218,.18)}
+.sr[data-tome="5"]{--bg:var(--gate);--fg:#2c2015;--muted:rgba(44,32,21,.72);--line:rgba(44,32,21,.2);--glow:rgba(255,248,225,.9)}
+.sr::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.sr[data-tome="4"]::before{mix-blend-mode:screen;opacity:.25}
+@media (prefers-reduced-motion:reduce){.sr,.sr .btn,.rail,.tome-cover::before{transition:none}}
+
+.sr-head{position:relative;padding:clamp(80px,11vw,150px) 0 clamp(36px,5vw,56px)}
+.sr-head h2{font-family:var(--stark);font-weight:800;text-transform:uppercase;font-size:clamp(3.6rem,13vw,10.5rem);line-height:.86;letter-spacing:-.005em;margin:0}
+.sr-head .lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;margin-top:clamp(28px,4vw,48px)}
+.sr-head .lede p{margin:0;max-width:34rem}
+.sr-head .lede .quote{font-style:italic;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.4}
+
+/* étagère : les cinq tomes dans l'ordre du voyage */
+.shelf{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin:0 0 clamp(40px,6vw,72px);padding:0;list-style:none}
+.shelf a{display:block;text-decoration:none}
+.shelf .book{transition:transform .25s ease}
+.shelf a:hover .book{transform:translateY(-6px)}
+.shelf b{display:block;margin-top:12px;font-family:var(--stark);font-weight:700;font-size:clamp(.95rem,1.6vw,1.15rem);line-height:1.15}
+.shelf a > span:last-child{display:block;font-size:.85rem;color:var(--muted)}
+
+.cast{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(24px,4vw,40px)}
+.cast ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 28px}
+.cast b{display:block;font-family:var(--stark);font-weight:700;font-size:1.3rem;letter-spacing:.01em}
+.cast span{font-size:.9rem;color:var(--muted);line-height:1.4;display:block}
+
+/* barre de parcours qui suit le tome en cours */
+.rail{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color 1.1s ease}
+.rail ol{list-style:none;margin:0 auto;max-width:var(--max);padding:10px var(--gutter);display:flex;gap:4px clamp(10px,2.4vw,30px);overflow-x:auto;scrollbar-width:none}
+.rail ol::-webkit-scrollbar{display:none}
+.rail a{display:flex;align-items:baseline;gap:8px;white-space:nowrap;text-decoration:none;color:var(--muted);font-family:var(--stark);font-weight:600;font-size:1rem;padding:6px 0;border-bottom:2px solid transparent}
+.rail a b{font-weight:800;font-variant-numeric:tabular-nums}
+.rail a:hover{color:var(--fg)}
+.rail a[aria-current="step"]{color:var(--fg);border-bottom-color:var(--fg)}
+
+.tome{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;
+  min-height:min(88vh,860px);padding:clamp(48px,6vw,88px) 0;scroll-margin-top:56px}
+.tome-cover{position:relative;max-width:340px;justify-self:center;width:100%}
+.tome-cover::before{content:"";position:absolute;inset:-30% -40%;background:radial-gradient(50% 50% at 50% 50%,var(--glow),transparent 70%);pointer-events:none;transition:background 1.1s}
+.tome-cover .n{position:absolute;left:-.18em;top:-.42em;font-family:var(--stark);font-weight:800;font-size:clamp(9rem,20vw,16rem);line-height:1;color:var(--fg);opacity:.08;pointer-events:none}
+.tome-text{max-width:36rem;min-width:0}
+.tome .which{font-family:var(--stark);font-weight:500;font-size:1.05rem;letter-spacing:.02em;margin:0 0 6px;color:var(--muted)}
+.tome h3{font-family:var(--stark);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.9rem);line-height:.95;margin:0 0 .3em}
+.tome .tag{font-style:italic;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;margin:0 0 1.2em}
+.tome-text > p{margin:0 0 1em}
+.tome .facts{color:var(--muted);margin-top:1.4em}
+.tome .facts strong{color:var(--fg)}
+.sr .btn{transition:background-color 1.1s,color 1.1s,border-color 1.1s,opacity .15s}
+.sr .btn--main{background:var(--fg);color:var(--bg)}
+.sr .btn--main:hover{opacity:.88}
+.sr .btn--alt{border-color:var(--fg);color:var(--fg)}
+.sr .btn--alt:hover{background:var(--line)}
+.sr .new{display:inline-block;font-family:var(--stark);font-weight:700;font-size:.85rem;letter-spacing:.03em;padding:3px 10px;border-radius:4px;background:var(--ember);color:#f6e9dc;margin-left:10px;vertical-align:middle}
+.sr .new.soon{background:var(--fg);color:var(--bg)}
+
+.sr-end{position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) 0 clamp(64px,9vw,120px)}
+.sr-end::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-40%;height:90%;
+  background:radial-gradient(50% 50% at 50% 100%,rgba(255,250,232,.85),transparent 70%);pointer-events:none}
+.sr-end p{position:relative;font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.3;max-width:42rem;margin:0 0 28px}
+.sr-end .buy{position:relative}
+
+/* ---------- pied ---------- */
+footer{background:var(--footer);color:#cfc6b8;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;padding-top:32px;padding-bottom:36px}
+footer .mark{color:#ede6da;font-size:1.25rem}
+footer p{margin:0}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  .doors{grid-template-columns:1fr;min-height:0}
+  .door{padding-top:96px;padding-bottom:44px}
+  .door--adult{padding-top:56px}
+  .fan{width:min(100%,380px);margin-bottom:48px}
+  .kids-head,.sr-head .lede{grid-template-columns:1fr}
+  .kbook,.kbook.flip{grid-template-columns:1fr}
+  .kbook.flip .kbook-cover{order:0}
+  .kbook-cover{max-width:240px}
+  .magnets{grid-template-columns:1fr}
+  .english{grid-template-columns:90px minmax(0,1fr)}
+  .english .buy{grid-column:1 / -1}
+  .shelf{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;padding-bottom:8px}
+  .cast ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tome{grid-template-columns:1fr;min-height:0}
+  .tome-cover{max-width:240px;justify-self:start;margin-left:24px}
+}
+@media (max-width:520px){.top nav a.hide-s{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#enfants">Aller au contenu</a>
+
+<header class="top">
+  <a class="mark" href="#">bslam</a>
+  <nav aria-label="Principale">
+    <a href="#enfants">Arsen et Léna</a>
+    <a href="#sans-retour">Sans retour</a>
+    <a class="hide-s" href="https://www.amazon.fr/b-slam/e/B0HR2XVGZ2" target="_blank" rel="noopener">Page auteur Amazon</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="vh">bslam, auteur : Arsen et Léna et Sans retour</h1>
+
+  <div class="doors">
+    <a class="door door--kids" href="#enfants">
+      <div class="fan fan--3" aria-hidden="true">
+        <div class="book"><img src="images/arsen-lena-1-meteo-du-coeur.jpg" width="667" height="1000" alt=""></div>
+        <div class="book"><img src="images/arsen-lena-3-tableau-des-batteries.jpg" width="667" height="1000" alt=""></div>
+        <div class="book"><img src="images/arsen-lena-2-boite-a-outils.jpg" width="667" height="1000" alt=""></div>
+      </div>
+      <div class="door-text">
+        <h2>Arsen et Léna</h2>
+        <p>Trois livres d’histoires du quotidien pour les 4 à 11 ans, à lire le soir, une par une.</p>
+        <span class="go">Pour les enfants</span>
+      </div>
+    </a>
+    <a class="door door--adult" href="#sans-retour">
+      <div class="fan fan--5" aria-hidden="true">
+        <div class="book"><img src="images/sans-retour-4-le-pont.jpg" width="625" height="1000" alt=""></div>
+        <div class="book"><img src="images/sans-retour-5-la-derniere-demeure.jpg" width="625" height="1000" alt=""></div>
+        <div class="book"><img src="images/sans-retour-2-l-attente.jpg" width="648" height="1000" alt=""></div>
+        <div class="book"><img src="images/sans-retour-3-le-jugement.jpg" width="625" height="1000" alt=""></div>
+        <div class="book"><img src="images/sans-retour-1-le-reveil.jpg" width="625" height="1000" alt=""></div>
+      </div>
+      <div class="door-text">
+        <h2>Sans retour</h2>
+        <p>Une saga en cinq tomes, de la tombe jusqu’à la dernière demeure, inspirée du Coran et de la Sunna.</p>
+        <span class="go">Pour les adultes</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="intro" aria-label="Présentation">
+    <div class="wrap">
+      <p>Des histoires pour grandir, et une saga pour ne plus regarder sa vie de la même façon.</p>
+      <a href="https://www.amazon.fr/b-slam/e/B0HR2XVGZ2" target="_blank" rel="noopener">Tous les livres sur Amazon</a>
+    </div>
+  </section>
+
+  <!-- ===================== ENFANTS ===================== -->
+  <section class="kids" id="enfants" aria-labelledby="kids-title">
+    <div class="wrap">
+      <div class="kids-head">
+        <h2 class="title" id="kids-title">Arsen et Léna<small>Pour les 4 à 11 ans</small></h2>
+        <div>
+          <p>Arsen, sa sœur Léna et leur cousine Safa vivent des journées ordinaires : un bébé qui arrive, une colère qui monte, un soir où l’on n’a plus d’énergie. Chaque livre réunit dix histoires courtes pour aider l’enfant à comprendre ce qu’il ressent et à grandir avec les valeurs de l’islam.</p>
+          <p>Les phrases sont courtes et au présent. Votre enfant les écoute d’abord, puis les lit tout seul en grandissant. Chaque livre se lit aussi très bien seul.</p>
+        </div>
+      </div>
+
+      <article class="kbook" aria-labelledby="k1">
+        <div class="kbook-cover"><a class="book" href="https://www.amazon.fr/dp/B0HQ5X8TBQ" target="_blank" rel="noopener" aria-label="Acheter La météo du cœur sur Amazon"><img src="images/arsen-lena-1-meteo-du-coeur.jpg" width="667" height="1000" loading="lazy" alt="Couverture : Arsen et Léna, la météo du cœur"></a></div>
+        <div class="kbook-body">
+          <p class="kbook-num">Livre 1</p>
+          <h3 id="k1"><a class="title-link" href="https://www.amazon.fr/dp/B0HQ5X8TBQ" target="_blank" rel="noopener">La météo du cœur</a></h3>
+          <p class="sub">10 histoires pour apprendre à se connaître</p>
+          <p>Maman attend un bébé. Pendant neuf mois, Arsen, Léna et Safa traversent toutes sortes d’émotions. Pour les aider, Maman accroche une « météo du cœur » sur le frigo : chaque jour, chacun y pose un aimant, soleil, nuage, pluie ou orage. À la toute fin, le bébé arrive.</p>
+          <div class="helps">
+            <h4>Ce livre aide l’enfant à</h4>
+            <ul>
+              <li>nommer ses émotions et comprendre qu’elles ont toutes le droit d’exister ;</li>
+              <li>s’aimer tel qu’Allah l’a créé et découvrir ses talents ;</li>
+              <li>écouter la petite voix de son cœur ;</li>
+              <li>protéger son corps et trouver le calme ;</li>
+              <li>travailler sur ses défauts sans se détester.</li>
+            </ul>
+          </div>
+          <ul class="facts"><li><strong>10 histoires</strong> d’environ 5 minutes</li><li><strong>107 pages</strong></li><li>4 à 11 ans</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HQ5X8TBQ" target="_blank" rel="noopener">Acheter le broché <span>14,99 €</span></a>
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HQ1K784W" target="_blank" rel="noopener">Version Kindle <span>5,99 €</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="kbook flip" aria-labelledby="k2">
+        <div class="kbook-cover"><a class="book" href="https://www.amazon.fr/dp/B0HQK4Z63K" target="_blank" rel="noopener" aria-label="Acheter La boîte à outils du cœur sur Amazon"><img src="images/arsen-lena-2-boite-a-outils.jpg" width="667" height="1000" loading="lazy" alt="Couverture : Arsen et Léna, la boîte à outils du cœur"></a></div>
+        <div class="kbook-body">
+          <p class="kbook-num">Livre 2</p>
+          <h3 id="k2"><a class="title-link" href="https://www.amazon.fr/dp/B0HQK4Z63K" target="_blank" rel="noopener">La boîte à outils du cœur</a></h3>
+          <p class="sub">10 histoires pour apprendre à gérer ses émotions</p>
+          <p>C’est l’été chez Papi et Mamie, entre la forêt et le lac. Après une grosse colère d’Arsen, Papi monte au grenier avec les enfants et ouvre un vieux coffret en bois à dix cases. Neuf sont vides. Dedans, un carnet d’écolier signé d’une seule lettre : <em>Y., 7 ans</em>. Les pages manquantes sont cachées dans le village, chacune avec un outil.</p>
+          <p>Qui est Y. ? Et pourquoi Papi devient-il si bizarre chaque fois qu’on parle du carnet ?</p>
+          <div class="helps">
+            <h4>Ce livre aide l’enfant à</h4>
+            <ul>
+              <li>sentir la colère qui monte et la calmer avant qu’elle explose ;</li>
+              <li>choisir des mots qui expliquent plutôt que des mots qui blessent ;</li>
+              <li>apprivoiser la jalousie entre frères et sœurs ;</li>
+              <li>partager, attendre son tour et aider sans qu’on le demande ;</li>
+              <li>se réconcilier, pardonner et chercher le bien même les jours de pluie.</li>
+            </ul>
+          </div>
+          <ul class="facts"><li><strong>10 histoires</strong> de 8 à 10 minutes</li><li><strong>141 pages</strong></li><li>4 à 11 ans</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HQK4Z63K" target="_blank" rel="noopener">Acheter le broché <span>14,99 €</span></a>
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HQJTV1SM" target="_blank" rel="noopener">Version Kindle <span>5,99 €</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="kbook" aria-labelledby="k3">
+        <div class="kbook-cover"><a class="book" href="https://www.amazon.fr/dp/B0HY4SQDTK" target="_blank" rel="noopener" aria-label="Acheter Le tableau des batteries sur Amazon"><img src="images/arsen-lena-3-tableau-des-batteries.jpg" width="667" height="1000" loading="lazy" alt="Couverture : Arsen et Léna, le tableau des batteries"></a></div>
+        <div class="kbook-body">
+          <p class="kbook-num">Livre 3 <span class="new">Nouveau</span></p>
+          <h3 id="k3"><a class="title-link" href="https://www.amazon.fr/dp/B0HY4SQDTK" target="_blank" rel="noopener">Le tableau des batteries</a></h3>
+          <p class="sub">« Ta batterie, elle en est où ? »</p>
+          <p>C’est la rentrée. Bolt, le robot d’Arsen, tombe en panne à un mètre de l’arrivée : il est à plat. Le soir, Arsen aussi. Le lendemain, Papa accroche sur le frigo un tableau en bois, avec une batterie pour chaque membre de la famille. Papi lance un défi : dans cinq semaines, il monte au Pic du Faucon. Pour venir, il faut connaître sa batterie et savoir la recharger.</p>
+          <p>Et puis il y a un mystère. Le curseur de Maman est toujours tout en haut, même le soir où elle s’endort debout devant l’évier…</p>
+          <div class="helps">
+            <h4>Ce livre aide l’enfant à</h4>
+            <ul>
+              <li>savoir comment il va, et le dire ;</li>
+              <li>repérer les signaux de son corps, et ceux des autres ;</li>
+              <li>se recharger : dormir, bien manger, boire, bouger, prier, faire un câlin, parler ;</li>
+              <li>s’arrêter quand il est en surchauffe ;</li>
+              <li>comprendre que Papa et Maman aussi ont une batterie, et les aider.</li>
+            </ul>
+          </div>
+          <ul class="facts"><li><strong>10 histoires</strong> de 8 à 10 minutes</li><li><strong>119 pages</strong></li><li>5 à 11 ans</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HY4SQDTK" target="_blank" rel="noopener">Acheter le broché <span>16,99 €</span></a>
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HXKMQ48F" target="_blank" rel="noopener">Version Kindle <span>5,99 €</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="ritual">
+        <h3>Après chaque histoire</h3>
+        <p>Chaque histoire se termine par trois petits rendez-vous à vivre ensemble. Une histoire par soir suffit : posez la question, puis laissez votre enfant chercher.</p>
+        <div class="magnets">
+          <div class="magnet">
+            <i aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#5a3a12" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="15" r="6"/><path d="M15 2.5v3.5M15 24v3.5M2.5 15H6M24 15h3.5M6.2 6.2l2.4 2.4M21.4 21.4l2.4 2.4M6.2 23.8l2.4-2.4M21.4 8.6l2.4-2.4"/></svg></i>
+            <div><b>Je retiens</b><span>Une petite phrase qui rime, à répéter ensemble.</span></div>
+          </div>
+          <div class="magnet">
+            <i aria-hidden="true"><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#1f3b4d" stroke-width="2.2" stroke-linejoin="round"><path d="M9 22h15a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3 2A4.5 4.5 0 0 0 9 22z"/></svg></i>
+            <div><b>On en parle</b><span>Deux ou trois questions simples pour discuter.</span></div>
+          </div>
+          <div class="magnet">
+            <i aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#24401c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 26V13"/><path d="M15 15c-5 0-8-3-8-8 5 0 8 3 8 8zM15 18c4 0 7-2.5 7-7-4 0-7 2.5-7 7z"/></svg></i>
+            <div><b>Je joue</b><span>Une petite activité à faire à la maison.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="english">
+        <a class="book" href="https://www.amazon.fr/dp/B0HQHSC6QQ" target="_blank" rel="noopener" aria-label="Acheter The Weather in My Heart sur Amazon"><img src="images/arsen-lena-weather-in-my-heart.jpg" width="667" height="1000" loading="lazy" alt="Couverture : Arsen and Léna, The Weather in My Heart"></a>
+        <div>
+          <h3><a class="title-link" href="https://www.amazon.fr/dp/B0HQHSC6QQ" target="_blank" rel="noopener">Aussi en anglais : The Weather in My Heart</a></h3>
+          <p>Le livre 1 traduit pour les familles anglophones ou bilingues, avec les mêmes dix histoires et les mêmes activités. 105 pages.</p>
+        </div>
+        <div class="buy">
+          <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HQHSC6QQ" target="_blank" rel="noopener">Broché</a>
+          <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HDSJGCWR" target="_blank" rel="noopener">Kindle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ADULTES ===================== -->
+  <section class="sr" id="sans-retour" data-tome="1" aria-labelledby="sr-title">
+    <div class="wrap">
+      <div class="sr-head">
+        <h2 id="sr-title">Sans<br>retour</h2>
+        <div class="lede">
+          <p class="quote">« Ne me regarde pas, maman. »</p>
+          <p>Deux familles, liées depuis la naissance de leurs fils la même nuit, dans la même maternité. Puis une nuit, dans une cage d’escalier, un garçon de dix-sept ans lève les mains. Des années plus tard, tous se relèvent sur une plaine blanche, et les secrets remontent avec eux. Une saga en cinq tomes sur la mort, la résurrection, le Jugement et la dernière demeure, inspirée du Coran et de la Sunna.</p>
+        </div>
+      </div>
+
+      <ol class="shelf" aria-label="Les cinq tomes, dans l’ordre">
+        <li><a href="#tome-1"><span class="book"><img src="images/sans-retour-1-le-reveil.jpg" width="625" height="1000" loading="lazy" alt=""></span><b>Le Réveil</b><span>Tome 1</span></a></li>
+        <li><a href="#tome-2"><span class="book"><img src="images/sans-retour-2-l-attente.jpg" width="648" height="1000" loading="lazy" alt=""></span><b>L’Attente</b><span>Tome 2</span></a></li>
+        <li><a href="#tome-3"><span class="book"><img src="images/sans-retour-3-le-jugement.jpg" width="625" height="1000" loading="lazy" alt=""></span><b>Le Jugement</b><span>Tome 3</span></a></li>
+        <li><a href="#tome-4"><span class="book"><img src="images/sans-retour-4-le-pont.jpg" width="625" height="1000" loading="lazy" alt=""></span><b>Le Pont</b><span>Tome 4</span></a></li>
+        <li><a href="#tome-5"><span class="book"><img src="images/sans-retour-5-la-derniere-demeure.jpg" width="625" height="1000" loading="lazy" alt=""></span><b>La Dernière Demeure</b><span>Tome 5</span></a></li>
+      </ol>
+
+      <div class="cast" aria-label="Personnages">
+        <ul>
+          <li><b>Amina</b><span>urgentiste</span></li>
+          <li><b>Amin</b><span>son mari, professeur d’histoire</span></li>
+          <li><b>Fouad</b><span>commissaire de police</span></li>
+          <li><b>Ahlem</b><span>sa femme, médecin</span></li>
+          <li><b>Alim</b><span>dix-sept ans, la nuit du bâtiment D</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="rail" aria-label="Parcours de la saga">
+      <ol>
+        <li><a href="#tome-1" aria-current="step"><b>1</b>Le Réveil</a></li>
+        <li><a href="#tome-2"><b>2</b>L’Attente</a></li>
+        <li><a href="#tome-3"><b>3</b>Le Jugement</a></li>
+        <li><a href="#tome-4"><b>4</b>Le Pont</a></li>
+        <li><a href="#tome-5"><b>5</b>La Dernière Demeure</a></li>
+      </ol>
+    </nav>
+
+    <div class="wrap">
+      <article class="tome" id="tome-1" data-t="1" aria-labelledby="t1">
+        <div class="tome-cover"><span class="n" aria-hidden="true">1</span><a class="book" href="https://www.amazon.fr/dp/B0HS55VSYW" target="_blank" rel="noopener" aria-label="Acheter Le Réveil sur Amazon"><img src="images/sans-retour-1-le-reveil.jpg" width="625" height="1000" loading="lazy" alt="Couverture : Sans retour, tome 1, Le Réveil"></a></div>
+        <div class="tome-text">
+          <p class="which">Tome 1</p>
+          <h3 id="t1"><a class="title-link" href="https://www.amazon.fr/dp/B0HS55VSYW" target="_blank" rel="noopener">Le Réveil</a></h3>
+          <p class="tag">Le jour où les morts se relèvent.</p>
+          <p>Amina a été enterrée il y a longtemps. Elle vient de sortir de terre. Autour d’elle, des milliards de gens se relèvent et courent vers un Appel que tous entendent. Personne ne crie. On n’entend que le bruit des pas.</p>
+          <p>Sur la plaine, chacun transpire selon ce qu’il a fait. Les mères lâchent leurs enfants, les fils fuient leurs pères, et les secrets remontent un par un : une dose de trop, une signature, un verre de whisky, un vélo rouge promis et jamais acheté.</p>
+          <ul class="facts"><li><strong>303 pages</strong></li><li>Paru le 18 novembre 2026</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HS55VSYW" target="_blank" rel="noopener">Acheter le broché <span>16,99 €</span></a>
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HS4WFKDN" target="_blank" rel="noopener">Version Kindle <span>5,99 €</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tome" id="tome-2" data-t="2" aria-labelledby="t2">
+        <div class="tome-cover"><span class="n" aria-hidden="true">2</span><a class="book" href="https://www.amazon.fr/dp/B0HS568QWH" target="_blank" rel="noopener" aria-label="Acheter L’Attente sur Amazon"><img src="images/sans-retour-2-l-attente.jpg" width="648" height="1000" loading="lazy" alt="Couverture : Sans retour, tome 2, L’Attente"></a></div>
+        <div class="tome-text">
+          <p class="which">Tome 2</p>
+          <h3 id="t2"><a class="title-link" href="https://www.amazon.fr/dp/B0HS568QWH" target="_blank" rel="noopener">L’Attente</a></h3>
+          <p class="tag">Ils sont tous là. Et personne ne vient.</p>
+          <p>Le Jugement n’a pas commencé. Ce Jour durera cinquante mille ans. La foule part chercher quelqu’un qui parlera pour elle : Noé, puis Abraham, puis Moïse, puis Jésus. Chacun la renvoie vers un autre.</p>
+          <p>Amina découvre dans la paume de son fils une cicatrice qu’elle n’a pas recousue. Ahlem garde une enveloppe depuis un enterrement. Fouad avance à genoux et ne dit rien de ce qu’il sait. Quelqu’un a tout vu depuis le quatrième étage.</p>
+          <ul class="facts"><li><strong>285 pages</strong></li><li>Paru le 18 novembre 2026</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HS568QWH" target="_blank" rel="noopener">Acheter le broché <span>16,99 €</span></a>
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HS52RV6Q" target="_blank" rel="noopener">Version Kindle <span>5,99 €</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tome" id="tome-3" data-t="3" aria-labelledby="t3">
+        <div class="tome-cover"><span class="n" aria-hidden="true">3</span><a class="book" href="https://www.amazon.fr/dp/B0HX581KT8" target="_blank" rel="noopener" aria-label="Voir Le Jugement sur Amazon"><img src="images/sans-retour-3-le-jugement.jpg" width="625" height="1000" loading="lazy" alt="Couverture : Sans retour, tome 3, Le Jugement"></a></div>
+        <div class="tome-text">
+          <p class="which">Tome 3 <span class="new">Nouveau</span></p>
+          <h3 id="t3"><a class="title-link" href="https://www.amazon.fr/dp/B0HX581KT8" target="_blank" rel="noopener">Le Jugement</a></h3>
+          <p class="tag">Tout est écrit. Tout.</p>
+          <p>Les livres tombent. Chacun reçoit le sien, et personne n’ose regarder dans quelle main. Le mot lâché un soir de colère, le billet glissé en cachette, le message laissé sans réponse à deux heures quatorze du matin : tout y est.</p>
+          <p>Une question ronge les deux familles depuis la nuit du bâtiment D. Qui a dit aux dealers qu’Alim parlait ? La réponse est écrite quelque part, dans un des livres. Au bout de la plaine, il y a la balance.</p>
+          <ul class="facts"><li><strong>255 pages</strong></li><li>Paru le 21 décembre 2026</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HX581KT8" target="_blank" rel="noopener">Voir sur Amazon</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tome" id="tome-4" data-t="4" aria-labelledby="t4">
+        <div class="tome-cover"><span class="n" aria-hidden="true">4</span><a class="book" href="https://www.amazon.fr/dp/B0HX4NZNQP" target="_blank" rel="noopener" aria-label="Voir Le Pont sur Amazon"><img src="images/sans-retour-4-le-pont.jpg" width="625" height="1000" loading="lazy" alt="Couverture : Sans retour, tome 4, Le Pont"></a></div>
+        <div class="tome-text">
+          <p class="which">Tome 4 <span class="new">Nouveau</span></p>
+          <h3 id="t4"><a class="title-link" href="https://www.amazon.fr/dp/B0HX4NZNQP" target="_blank" rel="noopener">Le Pont</a></h3>
+          <p class="tag">Pour entrer, il faut traverser.</p>
+          <p>Le verdict de la balance d’Alim tombe dès la première page. Sa mère le voit avant lui. Puis vient le Bassin, plus blanc que le lait. Puis le noir, où chacun reçoit une lumière à la mesure de ce qu’il a fait : un soleil pour les uns, une braise au ras du sol pour d’autres.</p>
+          <p>Et devant, le Pont, étroit et glissant au-dessus du vide. Avant de monter, un père et son fils se parlent enfin. Il reste une phrase à dire, et presque plus de temps.</p>
+          <ul class="facts"><li><strong>253 pages</strong></li><li>Paru le 21 décembre 2026</li></ul>
+          <div class="buy">
+            <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HX4NZNQP" target="_blank" rel="noopener">Voir sur Amazon</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tome" id="tome-5" data-t="5" aria-labelledby="t5">
+        <div class="tome-cover"><span class="n" aria-hidden="true">5</span><a class="book" href="https://www.amazon.fr/dp/B0HV2Z62SM" target="_blank" rel="noopener" aria-label="Voir la série Sans retour sur Amazon"><img src="images/sans-retour-5-la-derniere-demeure.jpg" width="625" height="1000" loading="lazy" alt="Couverture : Sans retour, tome 5, La Dernière Demeure"></a></div>
+        <div class="tome-text">
+          <p class="which">Tome 5, le dernier <span class="new soon">Bientôt</span></p>
+          <h3 id="t5">La Dernière Demeure</h3>
+          <p class="tag">Une mère ne renonce jamais.</p>
+          <p>Deux des leurs sont tombés du Pont. Sur l’autre rive, ceux qui sont passés plaident pour leurs frères. Une première vague sort, puis ceux qui ont dans le cœur un dinar de bien, un demi, le poids d’un atome. Amina cherche son fils dans chacune. Il n’y est pas.</p>
+          <p>Alors s’ouvrent les dernières portes de la saga : le Jardin, où l’on accueille par « Paix sur vous », et le Feu, où une voix répond « Vous y resterez ». Puis la mort elle-même est amenée, et plus personne ne mourra jamais. Le livre se referme sur un épilogue qui revient ici, aujourd’hui, là où tout se décide encore.</p>
+          <ul class="facts"><li><strong>Le jour où la mort elle-même meurt</strong></li></ul>
+          <div class="buy">
+            <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HV2Z62SM" target="_blank" rel="noopener">Suivre la série sur Amazon</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sr-end">
+      <div class="wrap">
+        <p>Le Feu. Le Paradis. Et ce qu’il est encore temps de faire aujourd’hui.</p>
+        <div class="buy">
+          <a class="btn btn--main" href="https://www.amazon.fr/dp/B0HS55VSYW" target="_blank" rel="noopener">Commencer par le tome 1</a>
+          <a class="btn btn--alt" href="https://www.amazon.fr/dp/B0HV2Z62SM" target="_blank" rel="noopener">Voir la série sur Amazon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#">bslam</a>
+    <nav aria-label="Liens">
+      <a href="#enfants">Arsen et Léna</a>
+      <a href="#sans-retour">Sans retour</a>
+      <a href="https://www.amazon.fr/b-slam/e/B0HR2XVGZ2" target="_blank" rel="noopener">Page auteur Amazon</a>
+    </nav>
+    <p>Livres en vente sur Amazon, en broché et en Kindle. Prix indicatifs, constatés sur Amazon.fr.</p>
+  </div>
+</footer>
+
+<script>
+// Le fond de « Sans retour » et la barre de parcours suivent le tome en cours de lecture.
+(function(){
+  var sr=document.getElementById('sans-retour');
+  if(!sr||!('IntersectionObserver' in window))return;
+  var links=sr.querySelectorAll('.rail a');
+  function set(t){
+    sr.dataset.tome=t;
+    links.forEach(function(a,i){ if(String(i+1)===t) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current'); });
+  }
+  var head=sr.querySelector('.sr-head'), end=sr.querySelector('.sr-end');
+  head.dataset.t='1'; end.dataset.t='5';
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) set(e.target.dataset.t); });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  [head].concat([].slice.call(sr.querySelectorAll('.tome')),[end]).forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
